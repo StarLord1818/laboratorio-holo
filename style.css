@@ -1122,9 +1122,27 @@ footer p {
     margin: 0;
     font-size: 2em;
     line-height: 1.5;
-    color: var(--Deep-Brown);
-    text-align: center;
+    color: var(--Leather-Brown);
+    text-align: center; 
+    border-radius: 10px;
+    text-align: right;
     }
+    #textohero::after {
+    content: "Estúdio: Passione   |   Gênero: Fantasia";
+
+    display: block;
+
+    margin-top: 25px;
+
+    font-family: var(--Textos2);
+    font-size: 0.65em;
+    font-weight: normal;
+
+    color: var(--Leather-Brown);
+    letter-spacing: 0.3px;
+    line-height: 1.9;
+    
+}
     /* ORNAMENTO */
 
     #ornamentohero {
