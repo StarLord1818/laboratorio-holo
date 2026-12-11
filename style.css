@@ -1204,15 +1204,59 @@ footer p {
         font-weight: 540;
     }
     #fotos {
-        width: 80%;
-    }
-    #cenarios {
-        font-size: 2em;
-    }
-    #imagem1, 
-    #imagem2, 
-    #imagem3 {
-        width: 80%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px 4%;
+}
+
+
+/* BOTÃO ACIMA DAS IMAGENS */
+
+#cenarios {
+    grid-column: 1 / -1;
+    justify-self: center;
+    font-size: 2em;
+    margin: 5px auto 15px;
+}
+
+    /* CARDS INDIVIDUAIS */
+#imagem1::before {
+    background-size: cover;
+    background-position: center;
+    
+}
+#imagem2::before {
+    background-size: 100%;
+}
+#imagem3::before {
+    background-size: cover;
+}
+#imagem1,
+#imagem2,
+#imagem3 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 100%;
+    height: 700px;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: var(--Parchment);
+    border: 5px solid var(--Parchment);
+    border-radius: 12px;
+    box-shadow:0 5px 15px rgba(43, 24, 15, 0.25);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+    #imagem1:hover,
+    #imagem2:hover,
+    #imagem3:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 10px 22px rgba(43, 24, 15, 0.35);
     }
     #imagem1::before {
         background-image: url("Imagens/landscape5.jpg");
