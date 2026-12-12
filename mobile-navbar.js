@@ -1,66 +1,89 @@
-const track = document.querySelector(".carousel-track");
-const cards = document.querySelectorAll(".card");
+class MobileNavbar {
+    constructor (mobileMenu, navList, navLinks) {
+        this.mobileMenu = document.querySelector(mobileMenu);
+        this.navList = document.querySelector(navList);
+        this.navLinks = document.querySelectorAll(navLinks);
+        this.activeClass = "active";
 
-const prevButton = document.querySelector(".prev");
-const nextButton = document.querySelector(".next");
+        this.handleClick = this.handleClick.bind(this);
+    }
+    animateLinks() {
+    this.navLinks.forEach((link, index) => {
+        link.style.animation
+            ? (link.style.animation = "")
+            : (link.style.animation =
+                `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`);
+    });
+}
+    handleClick() {
+        this.navList.classList.toggle(this.activeClass);
 
-const dotsContainer = document.querySelector(".carousel-dots");
+        this.mobileMenu.classList.toggle(this.activeClass);
 
-// Quantos cards aparecem ao mesmo tempo
-const visibleCards = 3;
+        document.body.classList.toggle("menu-open");
 
-// Quantas posições diferentes existem
-const totalPages = Math.max(1, cards.length - visibleCards + 1);
+        this.animateLinks()
 
-let currentPage = 0;
+        this.mobileMenu.setAttribute(
+    "aria-expanded",
+    this.navList.classList.contains(this.activeClass)
+        );
+    }
 
-// Criando as bolinhas automaticamente
-for (let i = 0; i < totalPages; i++) {
-    const dot = document.createElement("button");
+    handleLinkClick() {
+    this.navList.classList.remove(this.activeClass);
+    this.mobileMenu.classList.remove(this.activeClass);
 
-    dot.setAttribute("aria-label", `Ir para posição ${i + 1}`);
+    document.body.classList.remove("menu-open");
 
-    dotsContainer.appendChild(dot);
+    this.navLinks.forEach(link => {
+        link.style.animation = "";
+    });
 
-    dot.addEventListener("click", () => {
-        currentPage = i;
-        updateCarousel();
+    this.mobileMenu.setAttribute("aria-expanded", "false");
+}
+    addClickEvent() {
+    this.mobileMenu.addEventListener("click", this.handleClick);
+
+    this.navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            this.handleLinkClick();
+        });
+    });
+}
+    init () {
+        if (this.mobileMenu) {
+            this.addClickEvent();
+        }
+        return this;
+    }
+}
+
+const mobileNavbar = new MobileNavbar (
+    ".mobile-menu",
+    ".nav-list",
+    ".nav-list li",
+);
+
+mobileNavbar.init();
+
+const imagensParallax = document.querySelectorAll("#imagem1, #imagem2, #imagem3, #imagemholo, .imagemrelacoes, #imagemlawrence, #imagemnora, #imagemdian, #imagemrichten, .divimagem, #fotos");
+
+function atualizarParallax() {
+    imagensParallax.forEach(imagem => {
+        const posicao = imagem.getBoundingClientRect();
+
+        // Distância do centro da imagem até o centro da tela
+        const distancia = posicao.top + posicao.height / 2 - window.innerHeight / 2;
+
+        // Limita o movimento da imagem
+        const movimento = Math.max(-40, Math.min(40, distancia * -0.12));
+
+        imagem.style.setProperty("--parallax-y", `${movimento}px`);
     });
 }
 
-const dots = document.querySelectorAll(".carousel-dots button");
+window.addEventListener("scroll", atualizarParallax);
+window.addEventListener("resize", atualizarParallax);
 
-// Atualiza o carrossel
-function updateCarousel() {
-
-    const cardWidth = cards[0].offsetWidth;
-    const gap = 12;
-
-    track.scrollTo({
-        left: currentPage * (cardWidth + gap),
-        behavior: "smooth"
-    });
-
-    dots.forEach((dot, index) => {
-        dot.classList.toggle("active", index === currentPage);
-    });
-}
-
-// Avançar
-nextButton.addEventListener("click", () => {
-    if (currentPage < totalPages - 1) {
-        currentPage++;
-        updateCarousel();
-    }
-});
-
-// Voltar
-prevButton.addEventListener("click", () => {
-    if (currentPage > 0) {
-        currentPage--;
-        updateCarousel();
-    }
-});
-
-// Posição inicial
-updateCarousel();
+atualizarParallax();

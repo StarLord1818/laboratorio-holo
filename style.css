@@ -1286,6 +1286,7 @@ footer p {
     #imagem2 {
         grid-column: 1;
         grid-row: 3;
+        ;
     }
 
 
@@ -1294,51 +1295,52 @@ footer p {
     #imagem3 {
         grid-column: 3;
         grid-row: 2 / 4;
+        background-size: 150%;
     }
 
 
     /* CARD 4 - CRIADO PELO CSS */
 
     #fotos::after {
-        content: "";
-
-        grid-column: 2;
-        grid-row: 3;
-
-        min-width: 0;
-        min-height: 0;
-
-        background-image: url("Imagens/landscape23.png");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-
-        border: 5px solid var(--Parchment);
-        border-radius: 12px;
-
-        box-sizing: border-box;
-
-        box-shadow:
-            0 5px 15px rgba(43, 24, 15, 0.25);
+    transform: 0.3s ease;
+    box-shadow: 0.3s ease;
+    content: "";
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+    min-height: 0;
+    background-image: url("Imagens/galeria27.png");
+    background-size: auto 140%;
+    background-position:center calc(50% + var(--parallax-y, 0px));
+    background-repeat: no-repeat;
+    border: 5px solid var(--Parchment);
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow:
+        0 5px 15px rgba(43, 24, 15, 0.25);
     }
+    #fotos:hover::after {
+    transform: translateY(-6px);
 
-
+    box-shadow:
+0 10px 22px rgba(43, 24, 15, 0.35);
+    }
     /* ENQUADRAMENTO DAS IMAGENS */
 
     #imagem1::before {
         background-size: cover;
-        background-position: center;
+        background-position: 10% 20%;
     }
 
     #imagem2::before {
-        background-size: 100%;
+        background-size: 180%;
         background-position: center;
     }
 
     #imagem3::before {
-        background-size: cover;
-        background-position: bottom;
-        height: 850px;
+        background-size: 130%;
+        background-position: 40% 90%;
+        height: 890px;
     }
 
 
@@ -1346,7 +1348,8 @@ footer p {
 
     #imagem1:hover,
     #imagem2:hover,
-    #imagem3:hover {
+    #imagem3:hover
+    {
         transform: translateY(-6px);
 
         box-shadow:
