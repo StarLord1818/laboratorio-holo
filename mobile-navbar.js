@@ -67,7 +67,18 @@ const mobileNavbar = new MobileNavbar (
 
 mobileNavbar.init();
 
-const imagensParallax = document.querySelectorAll("#imagem1, #imagem2, #imagem3, #imagemholo, .imagemrelacoes, #imagemlawrence, #imagemnora, #imagemdian, #imagemrichten, .divimagem, #fotos");
+    // Cria o quarto card dentro da seção de fotos
+const fotos = document.querySelector("#fotos");
+
+if (fotos && !document.querySelector("#imagem4")) {
+    const imagem4 = document.createElement("div");
+
+    imagem4.id = "imagem4";
+
+    fotos.appendChild(imagem4);
+}
+
+const imagensParallax = document.querySelectorAll("#imagem1, #imagem2, #imagem3, #imagemholo, .imagemrelacoes, #imagemlawrence, #imagemnora, #imagemdian, #imagemrichten, .divimagem");
 
 function atualizarParallax() {
     imagensParallax.forEach(imagem => {
