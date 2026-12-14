@@ -1334,19 +1334,23 @@ footer p {
         background-color: var(--Olive-Green);
         border: 2px solid var(--Antique-Gold);
         border-radius: 5px;
-        box-shadow:
-            0 5px 12px rgba(43, 24, 15, 0.15),
-            inset 0 0 0 8px var(--Olive-Green),
-            inset 0 0 0 9px var(--Wheat-Gold);
+        box-shadow: 0 5px 12px rgba(43, 24, 15, 0.15), inset 0 0 0 8px var(--Olive-Green),
+        inset 0 0 0 9px var(--Wheat-Gold);
+        --descricao-top: calc(73% + 20px);
+        --descricao-left: -135%;
+        --descricao-width: 125%;
+            
     }
 
     /* TEXTO DA CITAÇÃO */
 
     #textoholo > p {
-        position: relative;
-        z-index: 1;
-        margin: 0;
-        line-height: 1.4;
+      position: static;
+
+    margin: 0;
+    line-height: 1.4;
+
+    color: var(--Parchment);
     }
 
     /* IDENTIFICAÇÃO DA HOLO */
@@ -1382,23 +1386,58 @@ footer p {
         pointer-events: none;
     }
 
+   #textoholo > p::before {
+    content: "❖";
 
+    position: absolute;
+
+    top: var(--descricao-top);
+    left: calc(var(--descricao-left) + 62.5%);
+
+    transform: translate(-50%, -50%);
+
+    width: 1.2em;
+
+    text-align: center;
+    line-height: 1;
+
+    color: var(--Antique-Gold);
+    background-color: var(--Parchment);
+
+    font-size: 1.5rem;
+
+    z-index: 3;
+}
     /* DESCRIÇÃO ABAIXO DA IMAGEM */
 
     #textoholo::after {
-        content: "Uma coleção de pensamentos e provocações que revelam sua personalidade.";
-        position: absolute;
-        z-index: 1;
-        top: calc(73% + 20px);
-        left: -132%;
-        width: 125%;
-        font-family: var(--Textos2);
-        font-size: 1.5rem;
-        font-weight: 400;
-        line-height: 1.5;
-        text-align: left;
-        color: var(--Deep-Brown);
-    }
+    content: "Uma coleção de pensamentos e provocações que revelam sua personalidade.";
+
+    position: absolute;
+
+    top: var(--descricao-top);
+    left: var(--descricao-left);
+
+    width: var(--descricao-width);
+
+    padding-top: 22px;
+    box-sizing: border-box;
+
+    border-top: 1px solid var(--Antique-Gold);
+
+    font-family: var(--Textos2);
+    font-size: 1.5rem;
+    font-weight: 400;
+
+    line-height: 1.5;
+    text-align: center;
+
+    color: var(--Deep-Brown);
+    background-repeat: no-repeat;
+background-size: 50% 1px;
+background-position: center -20px;
+}
+    
 
 
     /* FOOTER */
@@ -1428,3 +1467,4 @@ footer p {
         flex-shrink: 0;
     }
    }
+   
