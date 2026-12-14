@@ -1320,57 +1320,43 @@ footer p {
     }
      #textoholo {
         position: relative;
-
         width: 36%;
         max-width: 650px;
         min-height: 480px;
-
         margin: 10px 8% 30px auto;
         padding: 40px 30px;
-
         box-sizing: border-box;
-
         display: flex;
         flex-direction: column;
         justify-content: center;
-
         font-size: 3em;
         line-height: 1.4;
-
         background-color: var(--Olive-Green);
-
         border: 2px solid var(--Antique-Gold);
         border-radius: 5px;
-
         box-shadow:
             0 5px 12px rgba(43, 24, 15, 0.15),
             inset 0 0 0 8px var(--Olive-Green),
             inset 0 0 0 9px var(--Wheat-Gold);
     }
 
-
     /* TEXTO DA CITAÇÃO */
 
     #textoholo > p {
         position: relative;
         z-index: 1;
-
         margin: 0;
         line-height: 1.4;
     }
-
 
     /* IDENTIFICAÇÃO DA HOLO */
 
     #textoholo h3 {
         position: relative;
         z-index: 1;
-
         padding-top: 15px;
-
         width: 45%;
         margin: 15px auto 0;
-
         font-size: 0.7em;
     }
 
@@ -1379,29 +1365,20 @@ footer p {
 
     #textoholo::before {
         content: "";
-
         position: absolute;
         z-index: 0;
-
         top: 7%;
         left: -135%;
-
         width: 125%;
         height: 55%;
-
         background-image: url("Imagens/SUA-IMAGEM.jpg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-
         border: 5px solid var(--Parchment);
         border-radius: 10px;
-
         box-sizing: border-box;
-
-        box-shadow:
-            0 5px 15px rgba(43, 24, 15, 0.2);
-
+        box-shadow:0 5px 15px rgba(43, 24, 15, 0.2);
         pointer-events: none;
     }
 
@@ -1410,26 +1387,20 @@ footer p {
 
     #textoholo::after {
         content: "Uma coleção de pensamentos e provocações que revelam sua personalidade.";
-
         position: absolute;
         z-index: 1;
-
         top: calc(73% + 20px);
         left: -132%;
-
         width: 125%;
-
         font-family: var(--Textos2);
         font-size: 1.5rem;
         font-weight: 400;
-
         line-height: 1.5;
         text-align: left;
-
         color: var(--Deep-Brown);
     }
 
-}
+
     /* FOOTER */
 
     footer {
