@@ -666,3 +666,32 @@ footer p {
 }
 
 /* TABLET / MONITORES */    
+
+
+
+@media screen and (min-width: 1200px) {
+.logo {
+        font-size: 2.3em;
+    }
+    .nav-list li {
+        margin: 0px 10px 0px 5px;
+        padding: 0px;
+    }
+     .nav-list .menu {
+        font-size: 1.3em;
+    }
+    .nav-list .material-symbols-outlined {
+        display: none;
+    }
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0 45px;
+    }
+    .nav-list {
+        display: flex;
+        align-items: center;  
+    }
+}
