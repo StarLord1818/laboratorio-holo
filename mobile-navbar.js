@@ -98,3 +98,43 @@ window.addEventListener("scroll", atualizarParallax);
 window.addEventListener("resize", atualizarParallax);
 
 atualizarParallax();
+
+// ANIMAÇÃO DOS CARTÕES DA LINHA DO TEMPO
+
+const cartoes = document.querySelectorAll(".botoes .divbotoes");
+
+if ("IntersectionObserver" in window) {
+
+    const observador = new IntersectionObserver((elementos) => {
+
+        elementos.forEach(elemento => {
+
+            if (elemento.isIntersecting) {
+
+                elemento.target.classList.add("visivel");
+
+                // Para de observar depois que o cartão aparece
+                observador.unobserve(elemento.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    cartoes.forEach((cartao, index) => {
+
+        cartao.classList.add("revelar");
+
+        // Pequeno intervalo entre as aparições
+        cartao.style.setProperty(
+            "--atraso",
+            `${index * 0.15}s`
+        );
+
+        observador.observe(cartao);
+
+    });
+
+} 
