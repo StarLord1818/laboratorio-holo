@@ -136,5 +136,55 @@ if ("IntersectionObserver" in window) {
         observador.observe(cartao);
 
     });
+    // CRIAÇÃO DOS CARDS DE IMAGEM DA LINHA DO TEMPO
+
+const secaoBastidores = document.querySelector(".botoes");
+
+const dadosImagensBastidores = [
+    {
+        classe: "imagem-autor",
+        src: "Imagens/foto-autor.jpg",
+        alt: "Imagem relacionada ao autor"
+    },
+    {
+        classe: "imagem-ilustracoes",
+        src: "Imagens/foto-ilustracoes.jpg",
+        alt: "Ilustrações de Spice and Wolf"
+    },
+    {
+        classe: "imagem-ambientacao",
+        src: "Imagens/foto-ambientacao.jpg",
+        alt: "Ambientação medieval de Spice and Wolf"
+    },
+    {
+        classe: "imagem-generos",
+        src: "Imagens/foto-generos.jpg",
+        alt: "Cena de Spice and Wolf"
+    }
+];
+
+if (secaoBastidores) {
+
+    dadosImagensBastidores.forEach(dados => {
+
+        // Evita criar cards duplicados
+        if (secaoBastidores.querySelector(`.${dados.classe}`)) {
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.classList.add("imagem-bastidor", dados.classe);
+
+        const imagem = document.createElement("img");
+
+        imagem.src = dados.src;
+        imagem.alt = dados.alt;
+
+        card.appendChild(imagem);
+        secaoBastidores.appendChild(card);
+
+    });
+
+}
 
 } 

@@ -387,6 +387,11 @@ main {
     border-radius: 5px;
     box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.466);
  }
+ /* CARDS DE IMAGEM - MOBILE */
+
+.imagem-bastidor {
+    display: none;
+}
  .temas {
     color: var(--Parchment);
     font-size: 3em;
@@ -1090,5 +1095,147 @@ footer p {
 
     transition-delay: var(--atraso, 0s);
 }
+/* CARDS DE IMAGEM - DESKTOP */
 
+.imagem-bastidor {
+    display: block;
+
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: clamp(220px, 18vw, 300px);
+
+    align-self: center;
+
+    box-sizing: border-box;
+
+    border: 5px solid var(--Parchment);
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 15px rgba(43, 24, 15, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* IMAGEM DENTRO DO CARD */
+
+.imagem-bastidor img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 7px;
+}
+
+
+/* POSICIONAMENTO DOS CARDS */
+
+/* Autor - direita */
+
+.imagem-autor {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* Ilustrações - esquerda */
+
+.imagem-ilustracoes {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* Ambientação - direita */
+
+.imagem-ambientacao {
+    grid-column: 3;
+    grid-row: 4;
+}
+
+/* Gêneros - esquerda */
+
+.imagem-generos {
+    grid-column: 1;
+    grid-row: 5;
+}
+
+
+/* HOVER */
+
+.imagem-bastidor:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 10px 22px rgba(43, 24, 15, 0.35);
+}
+/* CARDS DO LADO DIREITO */
+
+.imagem-autor::before,
+.imagem-ambientacao::before {
+    content: "";
+
+    position: absolute;
+
+    top: 42px;
+    left: -50px;
+
+    width: 50px;
+    height: 1px;
+
+    background-color: var(--Antique-Gold);
+}
+
+
+/* CARDS DO LADO ESQUERDO */
+
+.imagem-ilustracoes::before,
+.imagem-generos::before {
+    content: "";
+
+    position: absolute;
+
+    top: 42px;
+    right: -50px;
+
+    width: 50px;
+    height: 1px;
+
+    background-color: var(--Antique-Gold);
+}
+
+
+/* SÍMBOLOS CENTRAIS */
+
+.imagem-autor::after,
+.imagem-ambientacao::after,
+.imagem-ilustracoes::after,
+.imagem-generos::after {
+    content: "✧";
+
+    position: absolute;
+    top: 29px;
+
+    color: var(--Wheat-Gold);
+    font-size: 23px;
+    line-height: 1;
+
+    z-index: 2;
+}
+
+.imagem-autor::after,
+.imagem-ambientacao::after {
+    left: -60px;
+}
+
+.imagem-ilustracoes::after,
+.imagem-generos::after {
+    right: -60px;
+}
 }
