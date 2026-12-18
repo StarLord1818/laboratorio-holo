@@ -1068,30 +1068,40 @@ footer p {
     .botoes > .ornamento-inferior {
         display: none;
     }
-    /* ANIMAÇÃO DE ENTRADA DOS CARTÕES */
+   /* ANIMAÇÃO DOS CARTÕES DA LINHA DO TEMPO */
 
-/* Cartões da esquerda */
-.autor.revelar,
-.ambientacao.revelar {
+/* Configuração geral */
+
+.divbotoes.revelar {
     opacity: 0;
-    transform: translateX(-50px);
-}
-
-/* Cartões da direita */
-.ilustracoes.revelar,
-.generos.revelar {
-    opacity: 0;
-    transform: translateX(50px);
-}
-
-/* Quando aparecem na tela */
-.divbotoes.revelar.visivel {
-    opacity: 1;
-    transform: translateX(0);
 
     transition:
         opacity 0.8s ease,
         transform 0.8s ease;
+}
+
+
+/* Cartões da esquerda */
+
+.autor.revelar,
+.ambientacao.revelar {
+    transform: translateX(-50px);
+}
+
+
+/* Cartões da direita */
+
+.ilustracoes.revelar,
+.generos.revelar {
+    transform: translateX(50px);
+}
+
+
+/* Quando aparecem na tela */
+
+.divbotoes.revelar.visivel {
+    opacity: 1;
+    transform: translateX(0);
 
     transition-delay: var(--atraso, 0s);
 }
@@ -1238,4 +1248,354 @@ footer p {
 .imagem-generos::after {
     right: -60px;
 }
+#titulocomercio {
+    font-size: 2.6em;
+}
+
+@media screen and (min-width: 1200px) {
+
+    /* SEÇÃO PRINCIPAL */
+
+    .sectioncomercio {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        grid-template-rows:
+            auto auto minmax(260px, auto) 35px
+            auto auto minmax(260px, auto) 35px
+            auto auto minmax(260px, auto);
+
+        column-gap: 40px;
+        row-gap: 15px;
+
+        width: 95%;
+        max-width: 1600px;
+
+        padding: 35px;
+        margin: 30px auto;
+
+        box-sizing: border-box;
+        align-items: stretch;
+    }
+
+
+    /* TÍTULOS */
+
+    #titulocomercio,
+    #tituloconfianca,
+    #titulotradicoes {
+        font-family: var(--Titulos);
+        font-size: clamp(1.7rem, 2.2vw, 2.5rem);
+        text-align: center;
+        margin: 0;
+    }
+
+
+    /* COMÉRCIO */
+
+    #titulocomercio {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #imagemcomercio {
+        grid-column: 1;
+        grid-row: 1 / 4;
+    }
+
+    .sectioncomercio > div:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+
+    /* CONFIANÇA */
+
+    #tituloconfianca {
+        grid-column: 1;
+        grid-row: 5;
+    }
+
+    #imagemconfianca {
+        grid-column: 2;
+        grid-row: 5 / 8;
+    }
+
+    .sectioncomercio > div:nth-child(8) {
+        grid-column: 1;
+        grid-row: 7;
+    }
+
+
+    /* TRADIÇÕES */
+
+    #titulotradicoes {
+        grid-column: 2;
+        grid-row: 9;
+    }
+
+    #imagemtradicoes {
+        grid-column: 1;
+        grid-row: 9 / 12;
+    }
+
+    .sectioncomercio > div:nth-child(12) {
+        grid-column: 2;
+        grid-row: 11;
+    }
+
+
+    /* ORNAMENTOS */
+
+    #titulocomercio + .ornamento-inferior {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #tituloconfianca + .ornamento-inferior {
+        grid-column: 1;
+        grid-row: 6;
+    }
+
+    #titulotradicoes + .ornamento-inferior {
+        grid-column: 2;
+        grid-row: 10;
+    }
+
+    .sectioncomercio .ornamento-inferior {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 50%;
+        gap: 12px;
+
+        margin: 5px auto !important;
+    }
+
+    .sectioncomercio .ornamento-inferior .linha {
+        flex: 1;
+        height: 1px;
+        background-color: var(--Antique-Gold);
+    }
+
+
+    /* IMAGENS */
+
+    #imagemcomercio,
+    #imagemconfianca,
+    #imagemtradicoes {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+
+        margin: 0;
+
+        background-size: 130%;
+        background-position:
+            center calc(50% + var(--parallax-y, 0px));
+
+        background-repeat: no-repeat;
+
+        border: 5px solid var(--Parchment);
+        border-radius: 10px;
+
+        box-sizing: border-box;
+
+        box-shadow:
+            0 5px 15px rgba(43, 24, 15, 0.2);
+    }
+
+
+    /* TEXTOS */
+
+    .sectioncomercio > div:nth-child(4),
+    .sectioncomercio > div:nth-child(8),
+    .sectioncomercio > div:nth-child(12) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        margin: 0;
+    }
+
+    #paragrafocomercio,
+    #paragrafoconfianca,
+    #paragrafotradicoes {
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 0;
+        padding: 25px;
+
+        font-family: var(--Textos2);
+        font-size: 2em;
+        line-height: 1.5;
+
+        text-align: center;
+        font-weight: 600;
+
+        border-radius: 10px;
+    }
+
+}
+
+/* =================================
+   SOBRE ESTE PROJETO - DESKTOP
+================================= */
+
+.projeto {
+    display: grid;
+
+    grid-template-columns: 1.05fr 1fr;
+
+    grid-template-rows:
+        auto auto auto minmax(320px, 380px);
+
+    column-gap: 35px;
+    row-gap: 12px;
+
+    width: 95%;
+    max-width: 1600px;
+
+    margin: 30px auto;
+    padding: 30px;
+
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.tituloprojeto {
+    grid-column: 1;
+    grid-row: 1;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-size: clamp(1.7rem, 2.2vw, 2.5rem);
+}
+
+
+/* ORNAMENTO */
+
+.projeto > .ornamento-inferior {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75%;
+    gap: 12px;
+
+    margin: 5px auto !important;
+}
+
+.projeto .ornamento-inferior .linha {
+    flex: 1;
+    height: 1px;
+
+    background-color: var(--Antique-Gold);
+}
+
+.projeto .ornamento-inferior span:not(.linha) {
+    color: var(--Antique-Gold);
+    font-size: 20px;
+}
+
+
+/* SUBTÍTULO */
+
+.h2projeto {
+    grid-column: 1;
+    grid-row: 3;
+
+    margin: 0 0 10px;
+
+    text-align: center;
+
+    font-size: clamp(1.2rem, 1.6vw, 1.8rem);
+}
+
+
+/* IMAGEM DA ESQUERDA */
+
+.divimagem {
+    grid-column: 1;
+    grid-row: 4;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 320px;
+
+    margin: 0;
+
+    background-size: cover;
+
+    background-position:
+        center calc(50% + var(--parallax-y, 0px));
+
+    background-repeat: no-repeat;
+
+    border: 4px solid var(--Antique-Gold);
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 12px rgba(43, 24, 15, 0.2);
+}
+
+
+/* CARTÃO DE TEXTO DA DIREITA */
+
+.divprojeto {
+    grid-column: 2;
+    grid-row: 1 / 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 35px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--Leather-Brown);
+    border-radius: 10px;
+}
+
+
+/* PARÁGRAFO */
+
+.paragrafoprojeto {
+    margin: 0;
+    padding: 0;
+
+    color: var(--Parchment);
+
+    font-family: var(--Textos2);
+
+    font-size: 2em;
+
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
 }

@@ -98,6 +98,62 @@ window.addEventListener("scroll", atualizarParallax);
 window.addEventListener("resize", atualizarParallax);
 
 atualizarParallax();
+// PARALLAX EXCLUSIVO PARA DESKTOP
+
+const imagensParallaxDesktop = document.querySelectorAll(
+    "#imagemcomercio, #imagemconfianca, #imagemtradicoes"
+);
+
+// Verifica se a tela possui pelo menos 1200px
+const telaDesktop = window.matchMedia("(min-width: 1200px)");
+
+function atualizarParallaxDesktop() {
+
+    // Não executa o efeito no mobile
+    if (!telaDesktop.matches) {
+
+        imagensParallaxDesktop.forEach(imagem => {
+            imagem.style.removeProperty("--parallax-y");
+        });
+
+        return;
+    }
+
+    imagensParallaxDesktop.forEach(imagem => {
+
+        const posicao = imagem.getBoundingClientRect();
+
+        const distancia =
+            posicao.top + posicao.height / 2 - window.innerHeight / 2;
+
+        const movimento = Math.max(
+            -40,
+            Math.min(40, distancia * -0.12)
+        );
+
+        imagem.style.setProperty(
+            "--parallax-y",
+            `${movimento}px`
+        );
+
+    });
+}
+
+// Eventos exclusivos desse parallax
+window.addEventListener("scroll", atualizarParallaxDesktop, {
+    passive: true
+});
+
+window.addEventListener("resize", atualizarParallaxDesktop);
+
+// Atualiza quando a tela muda entre mobile e desktop
+if (telaDesktop.addEventListener) {
+    telaDesktop.addEventListener("change", atualizarParallaxDesktop);
+} else {
+    telaDesktop.addListener(atualizarParallaxDesktop);
+}
+
+atualizarParallaxDesktop();
 
 // ANIMAÇÃO DOS CARTÕES DA LINHA DO TEMPO
 
@@ -109,15 +165,21 @@ if ("IntersectionObserver" in window) {
 
         elementos.forEach(elemento => {
 
-            if (elemento.isIntersecting) {
+            if (elemento.intersectionRatio >= 0.15) {
 
+                // Cartão entrando na área visível
                 elemento.target.classList.add("visivel");
 
-                // Para de observar depois que o cartão aparece
-                observador.unobserve(elemento.target);
+            } else {
+
+                // Cartão saindo da área visível
+                elemento.target.classList.remove("visivel");
+
             }
 
+
         });
+        
 
     }, {
         threshold: 0.15
@@ -136,6 +198,16 @@ if ("IntersectionObserver" in window) {
         observador.observe(cartao);
 
     });
+
+} else {
+
+    // Caso o navegador não suporte IntersectionObserver
+
+    cartoes.forEach(cartao => {
+        cartao.classList.add("revelar", "visivel");
+    });
+
+}
     // CRIAÇÃO DOS CARDS DE IMAGEM DA LINHA DO TEMPO
 
 const secaoBastidores = document.querySelector(".botoes");
@@ -187,4 +259,3 @@ if (secaoBastidores) {
 
 }
 
-} 
