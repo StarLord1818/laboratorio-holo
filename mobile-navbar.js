@@ -215,22 +215,22 @@ const secaoBastidores = document.querySelector(".botoes");
 const dadosImagensBastidores = [
     {
         classe: "imagem-autor",
-        src: "Imagens/foto-autor.jpg",
+        src: "Imagens/bastidores1.png",
         alt: "Imagem relacionada ao autor"
     },
     {
         classe: "imagem-ilustracoes",
-        src: "Imagens/foto-ilustracoes.jpg",
+        src: "Imagens/bastidores3.png",
         alt: "Ilustrações de Spice and Wolf"
     },
     {
         classe: "imagem-ambientacao",
-        src: "Imagens/foto-ambientacao.jpg",
+        src: "Imagens/landscape6(2).jpeg",
         alt: "Ambientação medieval de Spice and Wolf"
     },
     {
         classe: "imagem-generos",
-        src: "Imagens/foto-generos.jpg",
+        src: "Imagens/bastidores4.png",
         alt: "Cena de Spice and Wolf"
     }
 ];

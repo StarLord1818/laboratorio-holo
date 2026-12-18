@@ -699,6 +699,21 @@ footer p {
         display: flex;
         align-items: center;  
     }
+    .hero {
+        
+    }
+    .hero h1 {
+        font-size: 3em;
+        
+    }
+    .hero p {
+        font-size: 2em;
+        
+    }
+    .hero-conteudo h1,
+.hero-conteudo > .ornamento-inferior {
+    transform: translateY(65px);
+}
      .conheca {
         display: grid;
 
@@ -1175,7 +1190,13 @@ footer p {
     grid-column: 1;
     grid-row: 5;
 }
-
+.imagem-generos img {
+    width: 100%;
+    height: 100%;
+      
+    object-fit: cover;
+    object-position: top;
+}
 
 /* HOVER */
 
@@ -1252,7 +1273,7 @@ footer p {
     font-size: 2.6em;
 }
 
-@media screen and (min-width: 1200px) {
+
 
     /* SEÇÃO PRINCIPAL */
 
@@ -1440,7 +1461,7 @@ footer p {
         border-radius: 10px;
     }
 
-}
+
 
 /* =================================
    SOBRE ESTE PROJETO - DESKTOP
@@ -1528,26 +1549,17 @@ footer p {
 /* IMAGEM DA ESQUERDA */
 
 .divimagem {
-    grid-column: 1;
-    grid-row: 4;
-
+    grid-column: 2;
+    grid-row: 1 / 5;
     width: 100%;
     height: 100%;
-
     min-height: 320px;
-
     margin: 0;
-
-    background-size: cover;
-
-    background-position:
-        center calc(50% + var(--parallax-y, 0px));
-
+    background-size: 140%;
+    background-position: right calc(50% + var(--parallax-y, 0px));
     background-repeat: no-repeat;
-
     border: 4px solid var(--Antique-Gold);
     border-radius: 10px;
-
     box-sizing: border-box;
 
     box-shadow:
@@ -1558,8 +1570,8 @@ footer p {
 /* CARTÃO DE TEXTO DA DIREITA */
 
 .divprojeto {
-    grid-column: 2;
-    grid-row: 1 / 5;
+    grid-column: 1;
+    grid-row: 4;
 
     display: flex;
     align-items: center;
@@ -1620,5 +1632,4 @@ footer {
         background-color: var(--Parchment);
         flex-shrink: 0;
     }
-
 }
