@@ -155,62 +155,25 @@ if (telaDesktop.addEventListener) {
 
 atualizarParallaxDesktop();
 
-// ANIMAÇÃO DOS CARTÕES DA LINHA DO TEMPO
 
-const cartoes = document.querySelectorAll(".botoes .divbotoes");
+/* =========================================
+   IDENTIFICAÇÃO DA SEÇÃO BASTIDORES
+========================================= */
 
-if ("IntersectionObserver" in window) {
+// Procura o título Bastidores
+const tituloBastidores = document.querySelector(
+    ".botoes .bastidores"
+);
 
-    const observador = new IntersectionObserver((elementos) => {
-
-        elementos.forEach(elemento => {
-
-            if (elemento.intersectionRatio >= 0.15) {
-
-                // Cartão entrando na área visível
-                elemento.target.classList.add("visivel");
-
-            } else {
-
-                // Cartão saindo da área visível
-                elemento.target.classList.remove("visivel");
-
-            }
+// Encontra a seção que contém esse título
+const secaoBastidores = tituloBastidores
+    ? tituloBastidores.closest(".botoes")
+    : null;
 
 
-        });
-        
-
-    }, {
-        threshold: 0.15
-    });
-
-    cartoes.forEach((cartao, index) => {
-
-        cartao.classList.add("revelar");
-
-        // Pequeno intervalo entre as aparições
-        cartao.style.setProperty(
-            "--atraso",
-            `${index * 0.15}s`
-        );
-
-        observador.observe(cartao);
-
-    });
-
-} else {
-
-    // Caso o navegador não suporte IntersectionObserver
-
-    cartoes.forEach(cartao => {
-        cartao.classList.add("revelar", "visivel");
-    });
-
-}
-    // CRIAÇÃO DOS CARDS DE IMAGEM DA LINHA DO TEMPO
-
-const secaoBastidores = document.querySelector(".botoes");
+/* =========================================
+   CRIAÇÃO DOS CARDS DE IMAGEM
+========================================= */
 
 const dadosImagensBastidores = [
     {
@@ -245,6 +208,7 @@ if (secaoBastidores) {
         }
 
         const card = document.createElement("div");
+
         card.classList.add("imagem-bastidor", dados.classe);
 
         const imagem = document.createElement("img");
@@ -253,9 +217,70 @@ if (secaoBastidores) {
         imagem.alt = dados.alt;
 
         card.appendChild(imagem);
+
         secaoBastidores.appendChild(card);
 
     });
 
 }
+
+
+/* =========================================
+   ANIMAÇÃO DOS CARTÕES DE TEXTO
+========================================= */
+
+// Seleciona somente os cartões de texto
+// dentro da seção Bastidores
+
+const cartoes = secaoBastidores
+    ? secaoBastidores.querySelectorAll(".divbotoes")
+    : [];
+
+if ("IntersectionObserver" in window && cartoes.length > 0) {
+
+    const observador = new IntersectionObserver((elementos) => {
+
+        elementos.forEach(elemento => {
+
+            if (elemento.intersectionRatio >= 0.15) {
+
+                // Cartão entrando na área visível
+                elemento.target.classList.add("visivel");
+
+            } else {
+
+                // Cartão saindo da área visível
+                elemento.target.classList.remove("visivel");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    cartoes.forEach((cartao, index) => {
+
+        cartao.classList.add("revelar");
+
+        // Pequeno intervalo entre as aparições
+        cartao.style.setProperty(
+            "--atraso",
+            `${index * 0.15}s`
+        );
+
+        observador.observe(cartao);
+
+    });
+
+} else {
+
+    // Caso o navegador não suporte IntersectionObserver
+    cartoes.forEach(cartao => {
+        cartao.classList.add("revelar", "visivel");
+    });
+
+}
+
 
